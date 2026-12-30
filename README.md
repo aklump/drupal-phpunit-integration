@@ -12,12 +12,6 @@ curl -sSL https://raw.githubusercontent.com/aklump/drupal-phpunit-integration/ma
     php
 ```
 
-Then replace the generated _phpunit.xml_ with the one from this package. The installer copies Drupal core's file, which on Drupal 9 and 10 does not load the extension that sets `SIMPLETEST_DB` and `SIMPLETEST_BASE_URL`.
-
-```shell
-cp tests_phpunit/vendor/aklump/drupal-phpunit-integration/init/phpunit.xml.dist tests_phpunit/phpunit.xml
-```
-
 ## Test Class Namespace & File Structure
 
 **Before continuing please read the section _Difference Between Integration Tests and Unit Tests_ so you create the tests appropriately.**
@@ -149,5 +143,5 @@ You may want to diff _phpunit.xml_ from time to time and cherry pick as necessar
 
 ```bash
 cd tests_phpunit
-diff vendor/aklump/drupal-phpunit-integration/init/phpunit.xml.dist phpunit.xml
+diff ../web/core/phpunit.xml.dist phpunit.xml
 ```
