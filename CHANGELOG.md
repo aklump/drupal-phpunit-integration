@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [10.2.4] - 2026-12-30
+
+### Changed
+
+- The runner, _bin/run-phpunit-tests.sh_, now has a single source: [this gist](https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0). The installer downloads it from there. To update yours, replace everything outside its configuration block with the latest version.
+
+### Fixed
+
+- The runner now returns PHPUnit's exit code. It returned 0 even when tests failed, so CI and scripts could not tell.
+
 ## [10.2.2] - 2026-10-21
 
 ### Changed
