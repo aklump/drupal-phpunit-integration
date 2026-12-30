@@ -38,10 +38,10 @@
     </extensions>
     <testsuites>
         <!--        <testsuite name="unit">-->
-        <!--            <directory>../web/modules/custom/my_module/tests/Unit/</directory>-->
+        <!--            <directory>../web/modules/custom/my_module/tests/src/Unit/</directory>-->
         <!--        </testsuite>-->
         <!--        <testsuite name="integration">-->
-        <!--            <directory>../web/modules/custom/my_module/tests/Integration/</directory>-->
+        <!--            <directory>../web/modules/custom/my_module/tests/src/Integration/</directory>-->
         <!--        </testsuite>-->
     </testsuites>
     <coverage processUncoveredFiles="false">
