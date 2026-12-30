@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The install instructions no longer include copying _init/phpunit.xml.dist_ over the generated _phpunit.xml_; the installer now configures that file correctly on Drupal 9 and 10.
+- The update instructions now compare your _phpunit.xml_ with Drupal core's _phpunit.xml.dist_, which the installer copies.
+
 ## [9.3.2] - 2026-12-30
 
 ### Changed
