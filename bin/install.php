@@ -31,6 +31,9 @@ if (PHP_SAPI !== 'cli') {
 
 define('APP_ROOT', getcwd());
 const PACKAGE = 'aklump/drupal-phpunit-integration';
+// The only source of the runner script; this package has no copy of its own.
+const RUNNER_URL = 'https://gist.githubusercontent.com/aklump/eac56a62214cd3924c497ade2ee9b9e0/raw/run-phpunit-tests.sh';
+define('RUNNER_PATH', APP_ROOT . '/bin/run-phpunit-tests.sh');
 
 /**
  * Resolve a path setting from the environment to an absolute path.
@@ -135,6 +138,15 @@ if (!is_dir(DRUPAL_CORE)) {
 }
 if (!command_exists('composer')) {
   fail('composer is not on your PATH.', 'Install Composer: https://getcomposer.org');
+}
+
+// Download the runner now, so a network problem doesn't leave a partial install.
+$runner = '';
+if (!file_exists(RUNNER_PATH)) {
+  $runner = (string) @file_get_contents(RUNNER_URL);
+  if (strpos($runner, '#!/usr/bin/env bash') !== 0) {
+    fail('Could not download the runner script: ' . RUNNER_URL, 'Check your internet connection and run the installer again.', 'Make sure allow_url_fopen is on in your php.ini.');
+  }
 }
 
 // Bootstrap the install path and require this package.
@@ -331,39 +343,31 @@ if (!is_dir('test_output')) {
 }
 
 // Create the runner
-$runner_template = glob(INSTALL_PATH . '/vendor/aklump/drupal-phpunit-integration/init/run[-_]*.sh')[0] ?? NULL;
-if (!$runner_template || !file_exists($runner_template)) {
-  fail('The runner script was not found in the installed package.', 'Report this at https://github.com/aklump/drupal-phpunit-integration/issues', 'Copy the runner by hand: vendor/aklump/drupal-phpunit-integration/init/run-phpunit-tests.sh to bin/');
-}
-$runner_path = APP_ROOT . '/bin/' . basename($runner_template);
-if (!file_exists($runner_path)) {
+if (!file_exists(RUNNER_PATH)) {
   echo "\n## Creating runner script...\n";
-  chdir(APP_ROOT);
-  if (!file_exists(APP_ROOT . '/bin')) {
-    if (!mkdir(APP_ROOT . '/bin', 0755, TRUE)) {
-      fail('Failed to create the bin directory.');
-    }
+  if (!is_dir(dirname(RUNNER_PATH)) && !mkdir(dirname(RUNNER_PATH), 0755, TRUE)) {
+    fail('Failed to create the bin directory.');
   }
 
-  if ($runner_template && !file_exists($runner_path)) {
-    echo "Copying runner script to " . $runner_path . "\n";
-    copy($runner_template, $runner_path);
-    chmod($runner_path, 0755);
-
-    // Point the runner at the configured locations (relative to bin/).
-    $bin = APP_ROOT . '/bin';
-    $install_rel = relative_path($bin, INSTALL_PATH);
-    $settings = [
-      'INSTALL_PATH' => $install_rel . '/',
-      'DRUPAL_ROOT' => relative_path($bin, DRUPAL_ROOT) . '/',
-      'VENDOR_PATH' => $install_rel . '/vendor/',
-    ];
-    $runner = file_get_contents($runner_path);
-    foreach ($settings as $name => $value) {
-      $runner = preg_replace('/^' . $name . '="[^"]*"$/m', $name . '="' . $value . '"', $runner, 1);
+  // Point the runner at the configured locations (relative to bin/).
+  $bin = dirname(RUNNER_PATH);
+  $install_rel = relative_path($bin, INSTALL_PATH);
+  $settings = [
+    'INSTALL_PATH' => $install_rel . '/',
+    'CONFIG' => $install_rel . '/phpunit.xml',
+    'VENDOR_PATH' => $install_rel . '/vendor/',
+    'DRUPAL_ROOT' => relative_path($bin, DRUPAL_ROOT) . '/',
+  ];
+  foreach ($settings as $name => $value) {
+    $runner = preg_replace('/^' . $name . '="[^"]*"$/m', $name . '="' . $value . '"', $runner, 1, $count);
+    if ($count !== 1) {
+      fail("The runner script has no $name setting.", 'Report this at https://github.com/' . PACKAGE . '/issues');
     }
-    file_put_contents($runner_path, $runner);
   }
+  if (file_put_contents(RUNNER_PATH, $runner) === FALSE || !chmod(RUNNER_PATH, 0755)) {
+    fail('Could not write ' . display_path(RUNNER_PATH) . '.');
+  }
+  echo "Successfully created " . display_path(RUNNER_PATH) . "\n";
 }
 
 // Final step
