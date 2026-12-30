@@ -203,7 +203,15 @@ function execute_command($command, $display_output = TRUE) {
   return $output;
 }
 
-// Function to modify phpunit.xml
+/**
+ * Configure a copy of Drupal core's phpunit.xml.dist to use this package.
+ *
+ * @param string $file_path
+ *   The file to modify.
+ *
+ * @return bool
+ *   FALSE if the file could not be configured; the reason has been printed.
+ */
 function modify_phpunit_xml($file_path) {
   if (!file_exists($file_path)) {
     echo "Error: $file_path does not exist.\n";
@@ -234,20 +242,29 @@ function modify_phpunit_xml($file_path) {
   }
 
   // Add extension or bootstrap based on PHPUnit version
+  $extension_class = 'AKlump\Drupal\PHPUnit\Integration\Runner\Extension\DynamicConfig';
   if ($phpunit_version == '9') {
     echo "Detected PHPUnit 9, adding extension...\n";
-    $extension_tag = '<extension class="AKlump\Drupal\PHPUnit\Integration\Runner\Extension\DynamicConfig"/>';
-    $content = preg_replace('/<extensions>/', "<extensions>\n    $extension_tag", $content);
+    $extension_tag = "<extension class=\"$extension_class\"/>";
   }
   elseif ((int) $phpunit_version >= 10) {
     echo "Detected PHPUnit $phpunit_version, adding bootstrap...\n";
-    $bootstrap_tag = '<bootstrap class="AKlump\Drupal\PHPUnit\Integration\Runner\Extension\DynamicConfig"/>';
-    $content = preg_replace('/<extensions>/', "<extensions>\n    $bootstrap_tag", $content);
+    $extension_tag = "<bootstrap class=\"$extension_class\"/>";
   }
   else {
-    echo "Could not detect PHPUnit version or unsupported version. You'll need to manually add the appropriate tag.\n";
-    echo "For PHPUnit 9: <extension class=\"AKlump\\Drupal\\PHPUnit\\Integration\\Runner\\Extension\\DynamicConfig\"/>\n";
-    echo "For PHPUnit 10: <bootstrap class=\"AKlump\\Drupal\\PHPUnit\\Integration\\Runner\\Extension\\DynamicConfig\"/>\n";
+    echo "Error: Could not detect the PHPUnit version, or it is not supported.\n";
+
+    return FALSE;
+  }
+  if (strpos($content, '<extensions>') === FALSE) {
+    // Drupal 9 and 10 have no extensions element in phpunit.xml.dist.
+    $content = preg_replace('/<testsuites\b/', "<extensions>\n  </extensions>\n  $0", $content, 1);
+  }
+  $content = preg_replace('/<extensions>/', "<extensions>\n    $extension_tag", $content, 1, $count);
+  if ($count !== 1) {
+    echo "Error: Could not add $extension_tag to $file_path.\n";
+
+    return FALSE;
   }
 
   // Replace testsuite configuration
@@ -255,10 +272,18 @@ function modify_phpunit_xml($file_path) {
   $testsuite_replacement = '$1<testsuite name="integration"><directory>' . relative_path(INSTALL_PATH, DRUPAL_ROOT) . '/modules/custom/my_module/tests/src</directory></testsuite>$2';
   $content = preg_replace($testsuite_pattern, $testsuite_replacement, $content);
 
-  // Replace source configuration
-  $source_pattern = '/(<source.*?>).*?(<\/source>)/s';
-  $source_replacement = '$1<include><directory>' . relative_path(INSTALL_PATH, DRUPAL_ROOT) . '/modules/custom/my_module/src</directory></include>$2';
-  $content = preg_replace($source_pattern, $source_replacement, $content);
+  // Replace the source paths used for coverage. The element depends on the
+  // Drupal version: source (11), coverage (10) or filter (9).
+  $source_directory = '<directory>' . relative_path(INSTALL_PATH, DRUPAL_ROOT) . '/modules/custom/my_module/src</directory>';
+  $source_replacements = [
+    '#(<source\b[^>]*>).*?(</source>)#s' => "$1<include>$source_directory</include>$2",
+    '#(<coverage\b[^>]*>).*?(</coverage>)#s' => "$1<include>$source_directory</include>$2",
+    '#(<filter\b[^>]*>).*?(</filter>)#s' => "$1<whitelist>$source_directory</whitelist>$2",
+  ];
+  $content = preg_replace(array_keys($source_replacements), array_values($source_replacements), $content, -1, $count);
+  if ($count === 0) {
+    echo "Warning: No coverage settings found in $file_path; add your module's src directory to it to use --coverage.\n";
+  }
 
   // Write the modified content back to the file
   if (file_put_contents($file_path, $content) === FALSE) {
@@ -322,7 +347,9 @@ if (file_exists(DRUPAL_CORE . '/phpunit.xml.dist')) {
 
     // Modify phpunit.xml
     echo "Modifying phpunit.xml...\n";
-    modify_phpunit_xml('phpunit.xml');
+    if (!modify_phpunit_xml('phpunit.xml')) {
+      fail('Could not configure ' . INSTALL_LABEL . '/phpunit.xml.', 'Read the error above.', 'Remove the partial install first: rm -r ' . INSTALL_LABEL, 'Report this at https://github.com/' . PACKAGE . '/issues');
+    }
   }
   else {
     echo "Failed to copy phpunit.xml.dist. Please run the command manually:\n";

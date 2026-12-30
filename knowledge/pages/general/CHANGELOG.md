@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- On Drupal 9 and 10 the installer did not add the `DynamicConfig` extension to `phpunit.xml`, so `SIMPLETEST_DB` and `SIMPLETEST_BASE_URL` were not set. If you installed on one of these, add `<extensions><extension class="AKlump\Drupal\PHPUnit\Integration\Runner\Extension\DynamicConfig"/></extensions>` above `<testsuites>` in your `phpunit.xml`.
+- On Drupal 9 and 10 the installer left Drupal core's coverage paths in `phpunit.xml`. It now writes the `my_module` placeholder, as it does on Drupal 11.
+- The installer now stops with the failure banner if it cannot configure `phpunit.xml`. It used to report success.
+
 ## [10.2.4] - 2026-12-30
 
 ### Changed

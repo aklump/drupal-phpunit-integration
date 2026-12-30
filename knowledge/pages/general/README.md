@@ -109,7 +109,7 @@ diff ../web/core/phpunit.xml.dist phpunit.xml
 
 ### Test suites and source paths
 
-The installer writes placeholder paths for a module named `my_module` into `tests_phpunit/phpunit.xml`. Open it and replace the `<testsuites>` directories and the `<source><include>` directory with your real paths, relative to `tests_phpunit/`. It is convenient to list your modules' unit tests here as well, so both kinds run together:
+The installer writes placeholder paths for a module named `my_module` into `tests_phpunit/phpunit.xml`. Open it and replace the `<testsuites>` directories and the `<source><include>` directory (`<coverage><include>` on Drupal 10, `<filter><whitelist>` on Drupal 9) with your real paths, relative to `tests_phpunit/`. It is convenient to list your modules' unit tests here as well, so both kinds run together:
 
 ```xml
 
