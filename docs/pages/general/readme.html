@@ -4,9 +4,9 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.4">
-      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.4">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.5">
+      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.5">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.5">
         <title>Drupal PHPUnit Integration Testing Framework | Book</title>
   </head>
 <body class="my-5">
@@ -48,9 +48,6 @@
 <pre><code class="shell">curl -sSL https://raw.githubusercontent.com/aklump/drupal-phpunit-integration/main/bin/install.php \
   | DRUPAL_PHPUNIT_INTEGRATION_VERSION='^9' \
     php
-</code></pre>
-<p>Then replace the generated <em>phpunit.xml</em> with the one from this package. The installer copies Drupal core's file, which on Drupal 9 and 10 does not load the extension that sets <code>SIMPLETEST_DB</code> and <code>SIMPLETEST_BASE_URL</code>.</p>
-<pre><code class="shell">cp tests_phpunit/vendor/aklump/drupal-phpunit-integration/init/phpunit.xml.dist tests_phpunit/phpunit.xml
 </code></pre>
 <h2>Test Class Namespace &amp; File Structure</h2>
 <p><strong>Before continuing please read the section <em>Difference Between Integration Tests and Unit Tests</em> so you create the tests appropriately.</strong></p>
@@ -148,7 +145,7 @@ in _tests<em>phpunit</em> are not affected.</strong></p>
 <p>The runner, <em>bin/run-phpunit-tests.sh</em>, comes from <a href="https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0">this gist</a>, which is its only source. To update yours, replace everything outside its configuration block with the latest version.</p>
 <p>You may want to diff <em>phpunit.xml</em> from time to time and cherry pick as necessary:</p>
 <pre><code class="bash">cd tests_phpunit
-diff vendor/aklump/drupal-phpunit-integration/init/phpunit.xml.dist phpunit.xml
+diff ../web/core/phpunit.xml.dist phpunit.xml
 </code></pre>
     </article>
   </div>
@@ -157,7 +154,7 @@ diff vendor/aklump/drupal-phpunit-integration/init/phpunit.xml.dist phpunit.xml
   <footer class="footer d-flex justify-content-center">
     <div class="flex-column justify-content-center">
               Version:
-        <strong>10.2.4</strong>
+        <strong>10.2.5</strong>
         &bull;
                     Last Update: <strong>12/30/2026</strong>
           </div>
@@ -348,9 +345,9 @@ diff vendor/aklump/drupal-phpunit-integration/init/phpunit.xml.dist phpunit.xml
   </div>
 </div>
 
-  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.4"></script>
-  <script src="../../dist/lunr.js?ver=10.2.4"></script>
-  <script src="../../dist/knowledge.min.js?ver=10.2.4"></script>
+  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.5"></script>
+  <script src="../../dist/lunr.js?ver=10.2.5"></script>
+  <script src="../../dist/knowledge.min.js?ver=10.2.5"></script>
 
 </body>
 </html>
