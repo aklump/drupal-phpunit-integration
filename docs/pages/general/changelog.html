@@ -4,9 +4,9 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.3">
-      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.3">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.3">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.4">
         <title>Changelog | Book</title>
   </head>
 <body class="my-5">
@@ -46,6 +46,13 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2>[Unreleased]</h2>
+<h2>[10.2.5] - 2026-12-30</h2>
+<h3>Fixed</h3>
+<ul>
+<li>On Drupal 9 and 10 the installer did not add the <code>DynamicConfig</code> extension to <code>phpunit.xml</code>, so <code>SIMPLETEST_DB</code> and <code>SIMPLETEST_BASE_URL</code> were not set. If you installed on one of these, add <code>&lt;extensions&gt;&lt;extension class="AKlump\Drupal\PHPUnit\Integration\Runner\Extension\DynamicConfig"/&gt;&lt;/extensions&gt;</code> above <code>&lt;testsuites&gt;</code> in your <code>phpunit.xml</code>.</li>
+<li>On Drupal 9 and 10 the installer left Drupal core's coverage paths in <code>phpunit.xml</code>. It now writes the <code>my_module</code> placeholder, as it does on Drupal 11.</li>
+<li>The installer now stops with the failure banner if it cannot configure <code>phpunit.xml</code>. It used to report success.</li>
+</ul>
 <h2>[10.2.4] - 2026-12-30</h2>
 <h3>Changed</h3>
 <ul>
@@ -160,7 +167,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   <footer class="footer d-flex justify-content-center">
     <div class="flex-column justify-content-center">
               Version:
-        <strong>10.2.3</strong>
+        <strong>10.2.4</strong>
         &bull;
                     Last Update: <strong>12/30/2026</strong>
           </div>
@@ -364,9 +371,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   </div>
 </div>
 
-  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.3"></script>
-  <script src="../../dist/lunr.js?ver=10.2.3"></script>
-  <script src="../../dist/knowledge.min.js?ver=10.2.3"></script>
+  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.4"></script>
+  <script src="../../dist/lunr.js?ver=10.2.4"></script>
+  <script src="../../dist/knowledge.min.js?ver=10.2.4"></script>
 
 </body>
 </html>
