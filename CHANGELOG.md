@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.3.2] - 2026-12-30
+
+### Changed
+
+- The runner, _bin/run-phpunit-tests.sh_, now has a single source: [this gist](https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0). To update yours, replace everything outside its configuration block with the latest version, and keep your own paths in that block.
+- The documentation now installs 9.x with the installer script.
+- The documented directories for Unit and Integration tests are now `tests/src/Unit/` and `tests/src/Integration/`, so Drupal core's own test runner can discover the unit tests. Existing directories keep working.
+
+### Removed
+
+- _init/run-phpunit-tests.sh_; get the runner from the gist.
+
+### Fixed
+
+- The runner now returns PHPUnit's exit code. It returned 0 even when tests failed, so CI and scripts could not tell. `composer update` does not change your copy of the runner, so you must update it to get this fix.
+
 ## [9.3.1] - 2026-10-21
 
 ### Added
