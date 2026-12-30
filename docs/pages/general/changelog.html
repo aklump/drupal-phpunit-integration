@@ -4,9 +4,9 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.2">
-      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.2">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.2">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.4">
         <title>Changelog | Book</title>
   </head>
 <body class="my-5">
@@ -46,6 +46,21 @@
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
 <h2>[Unreleased]</h2>
+<h2>[9.3.2] - 2026-12-30</h2>
+<h3>Changed</h3>
+<ul>
+<li>The runner, <em>bin/run-phpunit-tests.sh</em>, now has a single source: <a href="https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0">this gist</a>. To update yours, replace everything outside its configuration block with the latest version, and keep your own paths in that block.</li>
+<li>The documentation now installs 9.x with the installer script.</li>
+<li>The documented directories for Unit and Integration tests are now <code>tests/src/Unit/</code> and <code>tests/src/Integration/</code>, so Drupal core's own test runner can discover the unit tests. Existing directories keep working.</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li><em>init/run-phpunit-tests.sh</em>; get the runner from the gist.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>The runner now returns PHPUnit's exit code. It returned 0 even when tests failed, so CI and scripts could not tell. <code>composer update</code> does not change your copy of the runner, so you must update it to get this fix.</li>
+</ul>
 <h2>[9.3.1] - 2026-10-21</h2>
 <h3>Added</h3>
 <ul>
@@ -129,9 +144,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   <footer class="footer d-flex justify-content-center">
     <div class="flex-column justify-content-center">
               Version:
-        <strong>10.2.2</strong>
+        <strong>10.2.4</strong>
         &bull;
-                    Last Update: <strong>10/21/2026</strong>
+                    Last Update: <strong>12/30/2026</strong>
           </div>
   </footer>
 
@@ -320,9 +335,9 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
   </div>
 </div>
 
-  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.2"></script>
-  <script src="../../dist/lunr.js?ver=10.2.2"></script>
-  <script src="../../dist/knowledge.min.js?ver=10.2.2"></script>
+  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.4"></script>
+  <script src="../../dist/lunr.js?ver=10.2.4"></script>
+  <script src="../../dist/knowledge.min.js?ver=10.2.4"></script>
 
 </body>
 </html>
