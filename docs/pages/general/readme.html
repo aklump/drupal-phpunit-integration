@@ -4,9 +4,9 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.2">
-      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.2">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.2">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.3">
+      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.3">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.3">
         <title>drupal-phpunit-integration | Book</title>
   </head>
 <body class="my-5">
@@ -57,7 +57,7 @@
   | DRUPAL_PHPUNIT_INTEGRATION_VERSION='^9' \
     php
 </code></pre>
-<p>The installer creates <code>tests_phpunit/</code>, requires this package into it, adds <code>drupal/core-dev</code> to your project if it is missing, copies Drupal core's <code>phpunit.xml.dist</code> to <code>tests_phpunit/phpunit.xml</code> and copies the runner to <code>bin/run-phpunit-tests.sh</code>. It ends with:</p>
+<p>The installer creates <code>tests_phpunit/</code>, requires this package into it, adds <code>drupal/core-dev</code> to your project if it is missing, copies Drupal core's <code>phpunit.xml.dist</code> to <code>tests_phpunit/phpunit.xml</code> and downloads the <a href="https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0">runner</a> to <code>bin/run-phpunit-tests.sh</code>. It ends with:</p>
 <pre><code class="text">## Final step
 Run the tests with:
 bin/run-phpunit-tests.sh --flush
@@ -106,9 +106,8 @@ Installation completed successfully!
 <pre><code class="bash">cd tests_phpunit
 composer update
 </code></pre>
-<p>This only updates <code>tests_phpunit/vendor/</code>, so your <code>phpunit.xml</code>, runner and support classes are not touched. The changelog notes when the runner template or <code>phpunit.xml</code> changes; compare yours with the package's copies from time to time and cherry-pick what you need:</p>
+<p>This only updates <code>tests_phpunit/vendor/</code>, so your <code>phpunit.xml</code>, runner and support classes are not touched. Compare your <code>phpunit.xml</code> with Drupal core's from time to time and cherry-pick what you need:</p>
 <pre><code class="bash">cd tests_phpunit
-diff vendor/aklump/drupal-phpunit-integration/init/run-phpunit-tests.sh ../bin/run-phpunit-tests.sh
 diff ../web/core/phpunit.xml.dist phpunit.xml
 </code></pre>
 <h2>Configuration</h2>
@@ -126,7 +125,14 @@ diff ../web/core/phpunit.xml.dist phpunit.xml
 </code></pre>
 <p>Use <code>tests/src/Unit/</code> and <code>tests/src/Integration/</code>, not <code>tests/Unit/</code>/<code>tests/Integration/</code> — the extra <code>src/</code> segment is required for <code>tests/src/Unit/</code> to also be discovered by Drupal core's own conventional test runner (<code>vendor/bin/phpunit -c web/core</code>, drupal.org's GitLab CI) with zero configuration, the same way a Kernel or Functional test already is. See <a href="conventional_vs_this_way.html">The Conventional Way, Then This Package's Way</a> for why that one path segment matters.</p>
 <h3>The runner</h3>
-<p><code>bin/run-phpunit-tests.sh</code> has a configuration block at the top: <code>INSTALL_PATH</code>, <code>DRUPAL_ROOT</code> and <code>VENDOR_PATH</code> (relative to the script), <code>CODE_COVERAGE</code> to always generate coverage, <code>PHPUNIT_ARGS</code> for default PHPUnit arguments, and an optional <code>PHP_BIN</code> directory to put first on <code>PATH</code>.</p>
+<p><code>bin/run-phpunit-tests.sh</code> comes from <a href="https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0">this gist</a>, which is its only source; this package has no copy of its own. Change only the configuration block at the top. To update the runner, replace everything outside that block with the latest version from the gist.</p>
+<p>The configuration block has:</p>
+<ul>
+<li><code>PROJECT_ROOT</code>, <code>INSTALL_PATH</code>, <code>CONFIG</code>, <code>VENDOR_PATH</code> and <code>DRUPAL_ROOT</code>: paths, absolute or relative to the script.</li>
+<li><code>PHP_BIN</code>: the PHP to use. If it doesn't exist, the <code>php</code> on your <code>PATH</code> is used. To use another for one run, set <code>PHP</code>, e.g. <code>PHP=/path/to/php bin/run-phpunit-tests.sh</code>.</li>
+<li><code>CODE_COVERAGE</code>: set to <code>true</code> to always generate coverage.</li>
+<li><code>PHPUNIT_ARGS</code>: PHPUnit arguments to use on every run.</li>
+</ul>
 <h3>Database and base URL</h3>
 <p>Kernel and functional tests need <code>SIMPLETEST_DB</code>. The <code>DynamicConfig</code> extension sets it at bootstrap, using the first of these that has a value:</p>
 <ol>
@@ -221,9 +227,9 @@ final class FooTest extends \PHPUnit\Framework\TestCase {
   <footer class="footer d-flex justify-content-center">
     <div class="flex-column justify-content-center">
               Version:
-        <strong>10.2.2</strong>
+        <strong>10.2.3</strong>
         &bull;
-                    Last Update: <strong>11/9/2026</strong>
+                    Last Update: <strong>12/30/2026</strong>
           </div>
   </footer>
 
@@ -425,9 +431,9 @@ final class FooTest extends \PHPUnit\Framework\TestCase {
   </div>
 </div>
 
-  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.2"></script>
-  <script src="../../dist/lunr.js?ver=10.2.2"></script>
-  <script src="../../dist/knowledge.min.js?ver=10.2.2"></script>
+  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.3"></script>
+  <script src="../../dist/lunr.js?ver=10.2.3"></script>
+  <script src="../../dist/knowledge.min.js?ver=10.2.3"></script>
 
 </body>
 </html>

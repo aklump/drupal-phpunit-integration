@@ -26,7 +26,7 @@ curl -sSL https://raw.githubusercontent.com/aklump/drupal-phpunit-integration/ma
     php
 ```
 
-The installer creates `tests_phpunit/`, requires this package into it, adds `drupal/core-dev` to your project if it is missing, copies Drupal core's `phpunit.xml.dist` to `tests_phpunit/phpunit.xml` and copies the runner to `bin/run-phpunit-tests.sh`. It ends with:
+The installer creates `tests_phpunit/`, requires this package into it, adds `drupal/core-dev` to your project if it is missing, copies Drupal core's `phpunit.xml.dist` to `tests_phpunit/phpunit.xml` and downloads the [runner](https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0) to `bin/run-phpunit-tests.sh`. It ends with:
 
 ```text
 ## Final step
@@ -93,11 +93,10 @@ cd tests_phpunit
 composer update
 ```
 
-This only updates `tests_phpunit/vendor/`, so your `phpunit.xml`, runner and support classes are not touched. The changelog notes when the runner template or `phpunit.xml` changes; compare yours with the package's copies from time to time and cherry-pick what you need:
+This only updates `tests_phpunit/vendor/`, so your `phpunit.xml`, runner and support classes are not touched. Compare your `phpunit.xml` with Drupal core's from time to time and cherry-pick what you need:
 
 ```bash
 cd tests_phpunit
-diff vendor/aklump/drupal-phpunit-integration/init/run-phpunit-tests.sh ../bin/run-phpunit-tests.sh
 diff ../web/core/phpunit.xml.dist phpunit.xml
 ```
 
@@ -123,7 +122,14 @@ Use `tests/src/Unit/` and `tests/src/Integration/`, not `tests/Unit/`/`tests/Int
 
 ### The runner
 
-`bin/run-phpunit-tests.sh` has a configuration block at the top: `INSTALL_PATH`, `DRUPAL_ROOT` and `VENDOR_PATH` (relative to the script), `CODE_COVERAGE` to always generate coverage, `PHPUNIT_ARGS` for default PHPUnit arguments, and an optional `PHP_BIN` directory to put first on `PATH`.
+`bin/run-phpunit-tests.sh` comes from [this gist](https://gist.github.com/aklump/eac56a62214cd3924c497ade2ee9b9e0), which is its only source; this package has no copy of its own. Change only the configuration block at the top. To update the runner, replace everything outside that block with the latest version from the gist.
+
+The configuration block has:
+
+- `PROJECT_ROOT`, `INSTALL_PATH`, `CONFIG`, `VENDOR_PATH` and `DRUPAL_ROOT`: paths, absolute or relative to the script.
+- `PHP_BIN`: the PHP to use. If it doesn't exist, the `php` on your `PATH` is used. To use another for one run, set `PHP`, e.g. `PHP=/path/to/php bin/run-phpunit-tests.sh`.
+- `CODE_COVERAGE`: set to `true` to always generate coverage.
+- `PHPUNIT_ARGS`: PHPUnit arguments to use on every run.
 
 ### Database and base URL
 
