@@ -4,9 +4,9 @@
   <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.3">
-      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.3">
-      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.3">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap/dist/css/bootstrap.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/dist/bootstrap_theme.css?ver=10.2.4">
+      <link rel="stylesheet" href="../../dist/node_modules/bootstrap-icons/font/bootstrap-icons.min.css?ver=10.2.4">
         <title>drupal-phpunit-integration | Book</title>
   </head>
 <body class="my-5">
@@ -112,7 +112,7 @@ diff ../web/core/phpunit.xml.dist phpunit.xml
 </code></pre>
 <h2>Configuration</h2>
 <h3>Test suites and source paths</h3>
-<p>The installer writes placeholder paths for a module named <code>my_module</code> into <code>tests_phpunit/phpunit.xml</code>. Open it and replace the <code>&lt;testsuites&gt;</code> directories and the <code>&lt;source&gt;&lt;include&gt;</code> directory with your real paths, relative to <code>tests_phpunit/</code>. It is convenient to list your modules' unit tests here as well, so both kinds run together:</p>
+<p>The installer writes placeholder paths for a module named <code>my_module</code> into <code>tests_phpunit/phpunit.xml</code>. Open it and replace the <code>&lt;testsuites&gt;</code> directories and the <code>&lt;source&gt;&lt;include&gt;</code> directory (<code>&lt;coverage&gt;&lt;include&gt;</code> on Drupal 10, <code>&lt;filter&gt;&lt;whitelist&gt;</code> on Drupal 9) with your real paths, relative to <code>tests_phpunit/</code>. It is convenient to list your modules' unit tests here as well, so both kinds run together:</p>
 <pre><code class="xml">
 &lt;testsuites&gt;
     &lt;testsuite name="unit"&gt;
@@ -227,7 +227,7 @@ final class FooTest extends \PHPUnit\Framework\TestCase {
   <footer class="footer d-flex justify-content-center">
     <div class="flex-column justify-content-center">
               Version:
-        <strong>10.2.3</strong>
+        <strong>10.2.4</strong>
         &bull;
                     Last Update: <strong>12/30/2026</strong>
           </div>
@@ -431,9 +431,9 @@ final class FooTest extends \PHPUnit\Framework\TestCase {
   </div>
 </div>
 
-  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.3"></script>
-  <script src="../../dist/lunr.js?ver=10.2.3"></script>
-  <script src="../../dist/knowledge.min.js?ver=10.2.3"></script>
+  <script src="../../dist/node_modules/bootstrap/dist/js/bootstrap.min.js?ver=10.2.4"></script>
+  <script src="../../dist/lunr.js?ver=10.2.4"></script>
+  <script src="../../dist/knowledge.min.js?ver=10.2.4"></script>
 
 </body>
 </html>
